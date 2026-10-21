@@ -32,6 +32,7 @@ Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
 - [**mini.nvim**](https://github.com/nvim-mini/mini.nvim) — Surround, text objects, and statusline
 - [**transparent.nvim**](https://github.com/xiyaowong/transparent.nvim) — Transparent background
 - [**cord.nvim**](https://github.com/vyfor/cord.nvim) — Discord Rich Presence
+- [**animatedbg.nvim**](https://github.com/alanfortlink/animatedbg.nvim) — Terminal background animations
 
 ### Navigation
 - [**tmux.nvim**](https://github.com/aserowy/tmux.nvim) — Seamless tmux/Neovim navigation and resizing
@@ -370,6 +371,31 @@ Themes: `onedark`, `onelight`, `onedark_vivid` (active), `onedark_dark`, `vaporw
 | `:TransparentEnable` | Enable |
 | `:TransparentDisable` | Disable |
 | `:TransparentToggle` | Toggle |
+
+### animatedbg.nvim
+
+| Key | Action |
+|-----|--------|
+| `<leader>af` | Play fireworks for 10 minutes |
+| `<leader>as` | Stop all animations |
+
+The fireworks duration is set with `duration = 600` (seconds) in
+`lua/custom/plugins/animatedbg.lua`. Change that value to adjust how long it runs.
+
+Run any built-in animation from Neovim's command line:
+
+```vim
+:lua require('animatedbg-nvim').play({ animation = 'fireworks', duration = 600 })
+:lua require('animatedbg-nvim').play({ animation = 'matrix', duration = 600 })
+:lua require('animatedbg-nvim').play({ animation = 'demo' })
+:lua require('animatedbg-nvim').play({ animation = 'anim_skeleton' })
+:lua require('animatedbg-nvim').stop_all()
+```
+
+`duration` is in seconds and works with fireworks and matrix; both default to
+10 seconds. Demo and `anim_skeleton` each run for 5 seconds. To make new
+fireworks appear more often, add `time_between_shots = 0.1` to the fireworks
+options (the default is 0.5 seconds).
 
 ### cmake-tools.nvim
 
