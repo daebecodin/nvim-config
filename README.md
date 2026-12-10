@@ -33,6 +33,7 @@ Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
 - [**transparent.nvim**](https://github.com/xiyaowong/transparent.nvim) — Transparent background
 - [**cord.nvim**](https://github.com/vyfor/cord.nvim) — Discord Rich Presence
 - [**animatedbg.nvim**](https://github.com/alanfortlink/animatedbg.nvim) — Terminal background animations
+- [**snacks.nvim**](https://github.com/folke/snacks.nvim) — Inline image viewing in Markdown and image files
 
 ### Navigation
 - [**tmux.nvim**](https://github.com/aserowy/tmux.nvim) — Seamless tmux/Neovim navigation and resizing
@@ -51,6 +52,7 @@ Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
 ### Tools
 - [**cmake-tools.nvim**](https://github.com/Civitasv/cmake-tools.nvim) — CMake configure, build, run, and debug
 - [**markdown-preview.nvim**](https://github.com/iamcco/markdown-preview.nvim) — Live Markdown preview
+- [**obsidian.nvim**](https://github.com/obsidian-nvim/obsidian.nvim) — Obsidian vault navigation, notes, and completion
 - [**live-preview.nvim**](https://github.com/brianhuster/live-preview.nvim) — Live browser preview for HTML, Markdown, AsciiDoc, and SVG
 - [**vim-be-good**](https://github.com/ThePrimeagen/vim-be-good) — Vim practice game
 - [**typr**](https://github.com/nvzone/typr) — Typing practice with a statistics dashboard
@@ -418,6 +420,33 @@ Auto-regenerates `compile_commands.json` on save of any `CMakeLists.txt`.
 | `:MarkdownPreviewStop` | Stop preview |
 | `:MarkdownPreviewToggle` | Toggle preview |
 
+### obsidian.nvim and snacks.nvim images
+
+The Obsidian workspace is configured in `lua/custom/plugins/obsidian.lua` as
+`/Users/dmac/obsidian/Zettelkasten`. Change that path if your vault is elsewhere.
+
+| Command | Action |
+|---------|--------|
+| `:Obsidian quick_switch` | Find a note by name |
+| `:Obsidian search` | Search vault notes |
+| `:Obsidian new My Note` | Create a note |
+| `:Obsidian open` | Open the current note in the Obsidian app |
+| `:Obsidian check` | Check the vault and plugin setup |
+| `:checkhealth obsidian` | Check plugin health |
+| `:checkhealth snacks` | Check image viewing support |
+
+In a vault note, type `[[` for note links or `#` for tags. Obsidian's LSP
+provides these suggestions through the existing `blink.cmp` completion menu.
+
+`snacks.nvim` displays image references inline in Markdown and opens image
+files in Neovim. Its resolver uses Obsidian's attachment paths for vault notes;
+the configuration is in `lua/custom/plugins/snacks.lua`. Image viewing needs a
+terminal with Kitty graphics support (such as Ghostty or Kitty). In tmux,
+graphics passthrough may need to be enabled. ImageMagick
+(`brew install imagemagick`) is needed for JPEG and other non-PNG formats. See the
+[Snacks image documentation](https://github.com/folke/snacks.nvim/blob/main/docs/image.md)
+for terminal details.
+
 ### live-preview.nvim
 
 Previews HTML (including CSS and JavaScript), Markdown, AsciiDoc, and SVG in the default browser. HTML previews update when the file is saved; the other supported formats update as you type.
@@ -541,12 +570,13 @@ Replaces Neovim's default virtual text diagnostics with a richer inline display.
 
 ### Prerequisites
 
-- **Neovim** >= 0.10
+- **Neovim** >= 0.11 (required by obsidian.nvim)
 - **Git**
 - A [Nerd Font](https://www.nerdfonts.com/) installed and set in your terminal
 - **gcc** or **clang** (for Treesitter parsers)
 - **ripgrep** — required for Telescope live grep (`brew install ripgrep` / `sudo apt install ripgrep`)
 - **make** — required for LuaSnip regex support
+- For inline images: a Kitty graphics-compatible terminal; **ImageMagick** for non-PNG formats
 
 ### Optional (for C/C++ development)
 
@@ -598,6 +628,10 @@ rm -rf ~/.cache/nvim
 | `:VimBeGood` | Vim practice game |
 | `:MarkdownPreview` | Live markdown preview |
 | `:MarkdownPreviewStop` | Stop markdown preview |
+| `:Obsidian quick_switch` | Find a vault note |
+| `:Obsidian search` | Search vault notes |
+| `:Obsidian check` | Check Obsidian setup |
+| `:checkhealth snacks` | Check image viewing support |
 | `:Spellwarn toggle` | Toggle spell diagnostics |
 | `:TinyInlineDiag toggle` | Toggle inline diagnostics |
 | `:LspInfo` | Show active LSP clients |

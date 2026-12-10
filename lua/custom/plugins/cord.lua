@@ -43,8 +43,8 @@ return {
     text = {
       default = '',
       workspace = 'In Neovim',
-      viewing = 'Viewing a file',
-      editing = 'Editing code',
+      viewing = 'Viewing ${filename}',
+      editing = 'Editing ${filename}',
       file_browser = 'Browsing files',
       plugin_manager = 'Managing plugins',
       lsp = 'Configuring LSP',
