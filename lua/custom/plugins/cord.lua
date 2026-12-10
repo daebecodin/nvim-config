@@ -40,6 +40,7 @@ return {
       -- icon = nil,
     },
 
+    variables = true,
     text = {
       default = '',
       workspace = 'In Neovim',
